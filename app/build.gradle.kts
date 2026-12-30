@@ -24,7 +24,7 @@ fun hasSigningVars(): Boolean {
 
 base {
     val versionCode = project.property("VERSION_CODE").toString().toInt()
-    archivesName = "phone-$versionCode"
+    archivesName = "sphone-$versionCode"
 }
 
 android {
@@ -112,7 +112,8 @@ android {
         )
     }
 
-    namespace = project.property("APP_ID").toString()
+    //namespace = project.property("APP_ID").toString()
+    namespace = "org.fossify.phone"
 
     lint {
         checkReleaseBuilds = false

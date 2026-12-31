@@ -60,6 +60,7 @@ fun getCallContact(context: Context, call: Call?, callback: (CallContact) -> Uni
 
                 val contact = contacts.firstOrNull { it.doesHavePhoneNumber(number) }
                 if (contact != null) {
+                    context.config.removeCnapName(number)
                     callContact.name = contact.getNameToDisplay()
                     callContact.photoUri = contact.photoUri
 
@@ -70,7 +71,14 @@ fun getCallContact(context: Context, call: Call?, callback: (CallContact) -> Uni
                         }
                     }
                 } else {
-                    callContact.name = callContact.number
+                    val isIncoming = call?.details?.callDirection == Call.Details.DIRECTION_INCOMING
+                    val cnapName = if (isIncoming) call.details?.callerDisplayName?.trim() else null
+                    if (!cnapName.isNullOrEmpty()) {
+                        context.config.saveCnapName(number, cnapName)
+                        callContact.name = cnapName
+                    } else {
+                        callContact.name = context.config.getCnapName(number) ?: callContact.number
+                    }
                 }
 
                 callback(callContact)

@@ -296,17 +296,17 @@
                 android:text="@string/calls" />
 
             <RelativeLayout
-                android:id="@+id/settings_group_subsequent_calls_holder"
+                android:id="@+id/settings_remember_call_log_filters_holder"
                 style="@style/SettingsHolderSwitchStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
 
                 <org.fossify.commons.views.MyMaterialSwitch
-                    android:id="@+id/settings_group_subsequent_calls"
+                    android:id="@+id/settings_remember_call_log_filters"
                     style="@style/SettingsSwitchStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/group_subsequent_calls" />
+                    android:text="@string/remember_call_log_filters" />
 
             </RelativeLayout>
 

@@ -7,7 +7,9 @@ import org.fossify.commons.helpers.TAB_FAVORITES
 // shared prefs
 const val SPEED_DIAL = "speed_dial"
 const val REMEMBER_SIM_PREFIX = "remember_sim_"
-const val GROUP_SUBSEQUENT_CALLS = "group_subsequent_calls"
+const val REMEMBER_CALL_LOG_FILTERS = "remember_call_log_filters"
+const val SELECTED_CALL_TYPE_FILTER = "selected_call_type_filter"
+const val SELECTED_SIM_FILTER = "selected_sim_filter"
 const val OPEN_DIAL_PAD_AT_LAUNCH = "open_dial_pad_at_launch"
 const val DISABLE_PROXIMITY_SENSOR = "disable_proximity_sensor"
 const val DISABLE_SWIPE_TO_ANSWER = "disable_swipe_to_answer"
@@ -19,6 +21,8 @@ const val DIALPAD_VIBRATION = "dialpad_vibration"
 const val DIALPAD_BEEPS = "dialpad_beeps"
 const val HIDE_DIALPAD_NUMBERS = "hide_dialpad_numbers"
 const val ALWAYS_SHOW_FULLSCREEN = "always_show_fullscreen"
+const val CALL_LOG_FILTER_FROM_DATE = "call_log_filter_from_date"
+const val CALL_LOG_FILTER_TO_DATE = "call_log_filter_to_date"
 
 const val ALL_TABS_MASK = TAB_CONTACTS or TAB_FAVORITES or TAB_CALL_HISTORY
 

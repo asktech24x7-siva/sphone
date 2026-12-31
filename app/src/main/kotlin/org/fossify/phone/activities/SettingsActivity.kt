@@ -103,7 +103,7 @@ class SettingsActivity : SimpleActivity() {
         setupDefaultTab()
         setupOnContactClick()
         setupDialPadOpen()
-        setupGroupSubsequentCalls()
+        setupRememberCallLogFilters()
         setupStartNameWithSurname()
         setupFormatPhoneNumbers()
         setupDialpadVibrations()
@@ -289,12 +289,12 @@ class SettingsActivity : SimpleActivity() {
         }
     }
 
-    private fun setupGroupSubsequentCalls() {
+    private fun setupRememberCallLogFilters() {
         binding.apply {
-            settingsGroupSubsequentCalls.isChecked = config.groupSubsequentCalls
-            settingsGroupSubsequentCallsHolder.setOnClickListener {
-                settingsGroupSubsequentCalls.toggle()
-                config.groupSubsequentCalls = settingsGroupSubsequentCalls.isChecked
+            settingsRememberCallLogFilters.isChecked = config.rememberCallLogFilters
+            settingsRememberCallLogFiltersHolder.setOnClickListener {
+                settingsRememberCallLogFilters.toggle()
+                config.rememberCallLogFilters = settingsRememberCallLogFilters.isChecked
             }
         }
     }

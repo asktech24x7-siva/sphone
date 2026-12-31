@@ -100,9 +100,17 @@ class Config(context: Context) : BaseConfig(context) {
         get() = prefs.getInt(SHOW_TABS, ALL_TABS_MASK)
         set(showTabs) = prefs.edit().putInt(SHOW_TABS, showTabs).apply()
 
-    var groupSubsequentCalls: Boolean
-        get() = prefs.getBoolean(GROUP_SUBSEQUENT_CALLS, true)
-        set(groupSubsequentCalls) = prefs.edit().putBoolean(GROUP_SUBSEQUENT_CALLS, groupSubsequentCalls).apply()
+    var rememberCallLogFilters: Boolean
+        get() = prefs.getBoolean(REMEMBER_CALL_LOG_FILTERS, true)
+        set(value) = prefs.edit().putBoolean(REMEMBER_CALL_LOG_FILTERS, value).apply()
+
+    var selectedCallTypeFilter: Int
+        get() = prefs.getInt(SELECTED_CALL_TYPE_FILTER, 0)
+        set(value) = prefs.edit().putInt(SELECTED_CALL_TYPE_FILTER, value).apply()
+
+    var selectedSimFilter: Int
+        get() = prefs.getInt(SELECTED_SIM_FILTER, 0)
+        set(value) = prefs.edit().putInt(SELECTED_SIM_FILTER, value).apply()
 
     var openDialPadAtLaunch: Boolean
         get() = prefs.getBoolean(OPEN_DIAL_PAD_AT_LAUNCH, false)
@@ -135,4 +143,35 @@ class Config(context: Context) : BaseConfig(context) {
     var alwaysShowFullscreen: Boolean
         get() = prefs.getBoolean(ALWAYS_SHOW_FULLSCREEN, false)
         set(alwaysShowFullscreen) = prefs.edit().putBoolean(ALWAYS_SHOW_FULLSCREEN, alwaysShowFullscreen).apply()
+
+    var callLogFilterFromDate: Long
+        get() = prefs.getLong(CALL_LOG_FILTER_FROM_DATE, 0L)
+        set(value) = prefs.edit().putLong(CALL_LOG_FILTER_FROM_DATE, value).apply()
+
+    var callLogFilterToDate: Long
+        get() = prefs.getLong(CALL_LOG_FILTER_TO_DATE, 0L)
+        set(value) = prefs.edit().putLong(CALL_LOG_FILTER_TO_DATE, value).apply()
+
+    fun saveCnapName(number: String, name: String) {
+        val key = cnapKey(number) ?: return
+        prefs.edit().putString(key, name).apply()
+    }
+
+    fun getCnapName(number: String): String? {
+        val key = cnapKey(number) ?: return null
+        return prefs.getString(key, null)
+    }
+
+    fun removeCnapName(number: String) {
+        val key = cnapKey(number) ?: return
+        if (prefs.contains(key)) {
+            prefs.edit().remove(key).apply()
+        }
+    }
+
+    private fun cnapKey(number: String): String? {
+        val digits = number.filter { it.isDigit() }
+        val normalized = if (digits.length >= 10) digits.takeLast(10) else digits
+        return if (normalized.isNotEmpty()) "cnap_$normalized" else null
+    }
 }

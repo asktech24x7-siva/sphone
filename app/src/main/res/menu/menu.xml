@@ -4,6 +4,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:ignore="AlwaysShowAction,AppCompatResource">
     <item
+        android:id="@+id/date_filter"
+        android:icon="@drawable/ic_calendar_vector"
+        android:showAsAction="always"
+        android:title="@string/date_filter"
+        app:showAsAction="ifRoom" />
+    <item
         android:id="@+id/sort"
         android:icon="@drawable/ic_sort_vector"
         android:showAsAction="always"

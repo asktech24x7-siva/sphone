@@ -5,6 +5,7 @@ import android.app.Activity
 import android.content.Intent
 import android.content.pm.ShortcutInfo
 import android.content.res.Configuration
+import android.graphics.Color
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.Icon
 import android.graphics.drawable.LayerDrawable
@@ -31,6 +32,7 @@ import org.fossify.phone.R
 import org.fossify.phone.adapters.ViewPagerAdapter
 import org.fossify.phone.databinding.ActivityMainBinding
 import org.fossify.phone.dialogs.ChangeSortingDialog
+import `in`.asktech.android.mycalllog.dialogs.DateFilterDialog
 import org.fossify.phone.dialogs.FilterContactSourcesDialog
 import org.fossify.phone.extensions.clearMissedCalls
 import org.fossify.phone.extensions.config
@@ -57,6 +59,7 @@ class MainActivity : SimpleActivity() {
     private var storedShowTabs = 0
     private var storedFontSize = 0
     private var storedStartNameWithSurname = false
+    private var lastRefreshTime = 0L
     var cachedContacts = ArrayList<Contact>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -134,7 +137,11 @@ class MainActivity : SimpleActivity() {
         }
 
         if (!binding.mainMenu.isSearchOpen) {
-            refreshItems(true)
+            val now = System.currentTimeMillis()
+            if (lastRefreshTime == 0L || now - lastRefreshTime > 30_000L) {
+                lastRefreshTime = now
+                refreshItems(true)
+            }
         }
 
         val configFontSize = config.fontSize
@@ -145,9 +152,6 @@ class MainActivity : SimpleActivity() {
         }
 
         checkShortcuts()
-        Handler().postDelayed({
-            getRecentsFragment()?.refreshItems()
-        }, 2000)
     }
 
     override fun onPause() {
@@ -184,7 +188,8 @@ class MainActivity : SimpleActivity() {
             binding.mainMenu.closeSearch()
             true
         } else {
-            false
+            moveTaskToBack(true)
+            true
         }
     }
 
@@ -197,6 +202,7 @@ class MainActivity : SimpleActivity() {
         val currentFragment = getCurrentFragment()
         binding.mainMenu.requireToolbar().menu.apply {
             findItem(R.id.dashboard).isVisible = currentFragment == getRecentsFragment()
+            findItem(R.id.date_filter).isVisible = currentFragment == getRecentsFragment()
             findItem(R.id.sort).isVisible = currentFragment != getRecentsFragment()
             findItem(R.id.filter).isVisible = currentFragment != getRecentsFragment()
             findItem(R.id.create_new_contact).isVisible = currentFragment == getContactsFragment()
@@ -204,6 +210,7 @@ class MainActivity : SimpleActivity() {
             findItem(R.id.column_count).isVisible = currentFragment == getFavoritesFragment() && config.viewType == VIEW_TYPE_GRID
             findItem(R.id.more_apps_from_us).isVisible = resources.getBoolean(R.bool.is_google_play_build)
         }
+        updateDateFilterIconColor()
     }
 
     private fun setupOptionsMenu() {
@@ -225,6 +232,7 @@ class MainActivity : SimpleActivity() {
             requireToolbar().setOnMenuItemClickListener { menuItem ->
                 when (menuItem.itemId) {
                     R.id.dashboard -> toast(R.string.dashboard)
+                    R.id.date_filter -> showDateFilterDialog()
                     R.id.create_new_contact -> launchCreateNewContactIntent()
                     R.id.sort -> showSortingDialog(showCustomSorting = getCurrentFragment() is FavoritesFragment)
                     R.id.filter -> showFilterDialog()
@@ -265,6 +273,25 @@ class MainActivity : SimpleActivity() {
 
     private fun updateMenuColors() {
         binding.mainMenu.updateColors()
+        updateDateFilterIconColor()
+    }
+
+    private fun updateDateFilterIconColor() {
+        val dateFilterItem = binding.mainMenu.requireToolbar().menu.findItem(R.id.date_filter) ?: return
+        val hasDateFilter = config.callLogFilterFromDate > 0L || config.callLogFilterToDate > 0L
+        val color = if (hasDateFilter) {
+            Color.RED
+        } else {
+            getProperBackgroundColor().getContrastColor()
+        }
+        dateFilterItem.icon?.mutate()?.applyColorFilter(color)
+    }
+
+    private fun showDateFilterDialog() {
+        DateFilterDialog(this) {
+            updateDateFilterIconColor()
+            getRecentsFragment()?.applyDateFilter()
+        }
     }
 
     private fun checkContactPermissions() {

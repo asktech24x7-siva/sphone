@@ -18,6 +18,23 @@
     <string name="show_call_details">Show call details</string>
     <string name="dashboard">Dashboard</string>
     <string name="cleanup">Cleanup</string>
+    <string name="date_filter">Date filter</string>
+    <string name="from_date">From date</string>
+    <string name="to_date">To date</string>
+    <string name="select_date">Select date</string>
+    <string name="clear_dates">Clear</string>
+    <string name="apply">Apply</string>
+    <string name="filter_all">All</string>
+    <string name="filter_missed">Missed</string>
+    <string name="filter_incoming">Incoming</string>
+    <string name="filter_outgoing">Outgoing</string>
+    <string name="filter_rejected">Rejected</string>
+    <string name="filter_unsaved">Unsaved</string>
+    <string name="clear_filters">Clear filters</string>
+    <string name="sim_1">SIM1</string>
+    <string name="sim_2">SIM2</string>
+    <string name="sim_filter">SIM filter</string>
+    <string name="remember_call_log_filters">Remember selected call log SIM and type filters</string>
 
     <!-- Dialpad -->
     <string name="dialpad">Dialpad</string>

@@ -442,6 +442,32 @@
             </RelativeLayout>
 
             <include
+                android:id="@+id/settings_cleanup_divider"
+                layout="@layout/divider" />
+
+            <TextView
+                android:id="@+id/settings_cleanup_section_label"
+                style="@style/SettingsSectionLabelStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/cleanup" />
+
+            <RelativeLayout
+                android:id="@+id/settings_clear_call_history_holder"
+                style="@style/SettingsHolderTextViewOneLinerStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <org.fossify.commons.views.MyTextView
+                    android:id="@+id/settings_clear_call_history"
+                    style="@style/SettingsTextLabelStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/clear_call_history" />
+
+            </RelativeLayout>
+
+            <include
                 android:id="@+id/settings_migration_divider"
                 layout="@layout/divider" />
 

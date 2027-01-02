@@ -274,7 +274,7 @@
 
         <activity-alias
             android:name="in.asktech.android.mycalllog.activities.SplashActivity.Blue"
-            android:enabled="false"
+            android:enabled="true"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_blue"
             android:roundIcon="@mipmap/ic_launcher_blue"
@@ -330,7 +330,7 @@
 
         <activity-alias
             android:name="in.asktech.android.mycalllog.activities.SplashActivity.Green"
-            android:enabled="true"
+            android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher"

@@ -16,7 +16,8 @@
     <string name="show_grouped_calls">Show grouped calls</string>
     <string name="clear_call_history">Clear call history</string>
     <string name="show_call_details">Show call details</string>
-    <string name="dashboard">Dashboard</string>
+    <string name="lbl_insights">Insights</string>
+    <string name="more_tab">More</string>
     <string name="cleanup">Cleanup</string>
     <string name="date_filter">Date filter</string>
     <string name="from_date">From date</string>

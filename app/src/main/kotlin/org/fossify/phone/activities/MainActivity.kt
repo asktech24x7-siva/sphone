@@ -42,8 +42,10 @@ import org.fossify.phone.fragments.ContactsFragment
 import org.fossify.phone.fragments.FavoritesFragment
 import org.fossify.phone.fragments.MyViewPagerFragment
 import org.fossify.phone.fragments.RecentsFragment
+import `in`.asktech.android.mycalllog.fragments.MoreFragment
 import org.fossify.phone.helpers.OPEN_DIAL_PAD_AT_LAUNCH
 import org.fossify.phone.helpers.RecentsHelper
+import org.fossify.phone.helpers.TAB_MORE
 import org.fossify.phone.helpers.tabsList
 import org.fossify.phone.models.Events
 import org.greenrobot.eventbus.EventBus
@@ -200,11 +202,26 @@ class MainActivity : SimpleActivity() {
 
     private fun refreshMenuItems() {
         val currentFragment = getCurrentFragment()
+        val isMoreTab = currentFragment == getMoreFragment()
+        binding.mainMenu.beVisibleIf(!isMoreTab)
+
+        val params = binding.mainHolder.layoutParams as? androidx.coordinatorlayout.widget.CoordinatorLayout.LayoutParams
+        if (isMoreTab) {
+            params?.behavior = null
+        } else {
+            params?.behavior = com.google.android.material.appbar.AppBarLayout.ScrollingViewBehavior()
+        }
+        binding.mainHolder.layoutParams = params
+
+        if (isMoreTab) {
+            return
+        }
+
         binding.mainMenu.requireToolbar().menu.apply {
-            findItem(R.id.dashboard).isVisible = currentFragment == getRecentsFragment()
+            findItem(R.id.insights).isVisible = currentFragment == getRecentsFragment()
             findItem(R.id.date_filter).isVisible = currentFragment == getRecentsFragment()
-            findItem(R.id.sort).isVisible = currentFragment != getRecentsFragment()
-            findItem(R.id.filter).isVisible = currentFragment != getRecentsFragment()
+            findItem(R.id.sort).isVisible = currentFragment != getRecentsFragment() && currentFragment != getMoreFragment()
+            findItem(R.id.filter).isVisible = currentFragment != getRecentsFragment() && currentFragment != getMoreFragment()
             findItem(R.id.create_new_contact).isVisible = currentFragment == getContactsFragment()
             findItem(R.id.change_view_type).isVisible = currentFragment == getFavoritesFragment()
             findItem(R.id.column_count).isVisible = currentFragment == getFavoritesFragment() && config.viewType == VIEW_TYPE_GRID
@@ -231,7 +248,7 @@ class MainActivity : SimpleActivity() {
 
             requireToolbar().setOnMenuItemClickListener { menuItem ->
                 when (menuItem.itemId) {
-                    R.id.dashboard -> toast(R.string.dashboard)
+                    R.id.insights -> toast(R.string.lbl_insights)
                     R.id.date_filter -> showDateFilterDialog()
                     R.id.create_new_contact -> launchCreateNewContactIntent()
                     R.id.sort -> showSortingDialog(showCustomSorting = getCurrentFragment() is FavoritesFragment)
@@ -362,6 +379,10 @@ class MainActivity : SimpleActivity() {
             icons.add(R.drawable.ic_clock_filled_vector)
         }
 
+        if (showTabs and TAB_MORE != 0) {
+            icons.add(R.drawable.ic_apps_vector)
+        }
+
         return icons
     }
 
@@ -379,6 +400,10 @@ class MainActivity : SimpleActivity() {
 
         if (showTabs and TAB_CALL_HISTORY != 0) {
             icons.add(R.drawable.ic_clock_vector)
+        }
+
+        if (showTabs and TAB_MORE != 0) {
+            icons.add(R.drawable.ic_apps_vector)
         }
 
         return icons
@@ -468,7 +493,8 @@ class MainActivity : SimpleActivity() {
         val drawableId = when (position) {
             0 -> R.drawable.ic_person_vector
             1 -> R.drawable.ic_star_vector
-            else -> R.drawable.ic_clock_vector
+            2 -> R.drawable.ic_clock_vector
+            else -> R.drawable.ic_apps_vector
         }
 
         return resources.getColoredDrawableWithColor(drawableId, getProperTextColor())
@@ -478,7 +504,8 @@ class MainActivity : SimpleActivity() {
         val stringId = when (position) {
             0 -> R.string.contacts_tab
             1 -> R.string.favorites_tab
-            else -> R.string.call_history_tab
+            2 -> R.string.call_history_tab
+            else -> R.string.more_tab
         }
 
         return resources.getString(stringId)
@@ -531,6 +558,10 @@ class MainActivity : SimpleActivity() {
             fragments.add(getRecentsFragment())
         }
 
+        if (showTabs and TAB_MORE > 0) {
+            fragments.add(getMoreFragment())
+        }
+
         return fragments
     }
 
@@ -542,12 +573,21 @@ class MainActivity : SimpleActivity() {
 
     private fun getRecentsFragment(): RecentsFragment? = findViewById(R.id.recents_fragment)
 
+    private fun getMoreFragment(): MoreFragment? = findViewById(R.id.more_fragment)
+
     private fun getDefaultTab(): Int {
         val showTabsMask = config.showTabs
         return when (config.defaultTab) {
             TAB_LAST_USED -> if (config.lastUsedViewPagerPage < binding.mainTabsHolder.tabCount) config.lastUsedViewPagerPage else 0
             TAB_CONTACTS -> 0
             TAB_FAVORITES -> if (showTabsMask and TAB_CONTACTS > 0) 1 else 0
+            TAB_MORE -> {
+                var count = 0
+                if (showTabsMask and TAB_CONTACTS > 0) count++
+                if (showTabsMask and TAB_FAVORITES > 0) count++
+                if (showTabsMask and TAB_CALL_HISTORY > 0) count++
+                count
+            }
             else -> {
                 if (showTabsMask and TAB_CALL_HISTORY > 0) {
                     if (showTabsMask and TAB_CONTACTS > 0) {
@@ -570,12 +610,12 @@ class MainActivity : SimpleActivity() {
         }
     }
 
-    private fun launchSettings() {
+    internal fun launchSettings() {
         hideKeyboard()
         startActivity(Intent(applicationContext, SettingsActivity::class.java))
     }
 
-    private fun launchAbout() {
+    internal fun launchAbout() {
         val licenses = LICENSE_GLIDE or LICENSE_INDICATOR_FAST_SCROLL or LICENSE_AUTOFITTEXTVIEW
 
         val faqItems = arrayListOf(

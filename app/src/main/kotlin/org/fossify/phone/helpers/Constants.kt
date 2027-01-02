@@ -24,9 +24,11 @@ const val ALWAYS_SHOW_FULLSCREEN = "always_show_fullscreen"
 const val CALL_LOG_FILTER_FROM_DATE = "call_log_filter_from_date"
 const val CALL_LOG_FILTER_TO_DATE = "call_log_filter_to_date"
 
-const val ALL_TABS_MASK = TAB_CONTACTS or TAB_FAVORITES or TAB_CALL_HISTORY
+const val TAB_MORE = 8
 
-val tabsList = arrayListOf(TAB_CONTACTS, TAB_FAVORITES, TAB_CALL_HISTORY)
+const val ALL_TABS_MASK = TAB_CONTACTS or TAB_FAVORITES or TAB_CALL_HISTORY or TAB_MORE
+
+val tabsList = arrayListOf(TAB_CONTACTS, TAB_FAVORITES, TAB_CALL_HISTORY, TAB_MORE)
 
 private const val PATH = "org.fossify.phone.action."
 const val ACCEPT_CALL = PATH + "ACCEPT_CALL"
